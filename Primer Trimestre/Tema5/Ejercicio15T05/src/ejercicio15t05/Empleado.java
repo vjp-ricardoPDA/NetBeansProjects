@@ -59,7 +59,7 @@ public class Empleado {
         return "Los datos de este empleado son: "
                 + "\nNombre: " + nombre
                 + "\nSalario: " + salario
-                + "Direccion: " + direccion;
+                + "\n"  + direccion;
     }
     
     
