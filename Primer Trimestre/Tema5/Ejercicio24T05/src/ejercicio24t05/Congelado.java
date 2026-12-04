@@ -33,7 +33,8 @@ public class Congelado extends General{
     //toString
     @Override
     public String toString(){
-        return "La temperatura recomendada es: " + tempRecomendada + " grados";
+        return super.toString()
+                + "\n\tLa temperatura recomendada es: " + tempRecomendada + " grados";
     }
     
     

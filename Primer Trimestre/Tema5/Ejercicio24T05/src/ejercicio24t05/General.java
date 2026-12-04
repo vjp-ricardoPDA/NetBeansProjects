@@ -39,8 +39,8 @@ public class General {
     //toString
     @Override
     public String toString(){
-        return "Fecha de caducidad: " + caducidad
-                + "\nNumero de lote: " + lote;
+        return "\n\tFecha de caducidad: " + caducidad
+                + "\n\tNumero de lote: " + lote;
     }
     
     

@@ -22,12 +22,15 @@ public class Ejercicio24T05 {
     • Crear una clase Test con el método main donde se cree un objeto de cada tipo y se muestren los datos de cada uno de los objetos creados.
     */
     public static void main(String[] args) {
+        //Creacion de los objetos (los dos primeros atributos que se introducen por parametros pertenecen a General, los heredan y son comunes a los 3 tipos)
+        Fresco f1 = new Fresco("05/01/2027", 123579, "03/11/2026", "France");
+        Congelado c1 = new Congelado ("08/09/2030", 138951, -5.1);
+        Refrigerado r1 = new Refrigerado("03/03/2026", 159634, 18967301);
         
-        
-        
-        
-        
-        
+        //Llamada a los toString de los 3 metodos (los 3 llaman internamente al toStringo de su padre)
+        System.out.println("Datos del Producto Fresco: " + f1);        
+        System.out.println("Datos del Producto Congelado: " + c1);
+        System.out.println("Datos del Producto Refrigerado: " + r1);
         
     }
     

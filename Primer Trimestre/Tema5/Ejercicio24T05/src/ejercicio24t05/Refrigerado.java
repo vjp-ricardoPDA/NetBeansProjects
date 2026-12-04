@@ -34,7 +34,8 @@ public class Refrigerado extends General{
     //toString
     @Override
     public String toString(){
-        return "El codigo de supervision alimentaria es: " + codigoSupervision;
+        return super.toString()
+                + "\n\tEl codigo de supervision alimentaria es: " + codigoSupervision;
     }
     
     

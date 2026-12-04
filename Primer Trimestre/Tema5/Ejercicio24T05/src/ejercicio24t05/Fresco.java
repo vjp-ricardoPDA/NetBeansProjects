@@ -43,8 +43,9 @@ public class Fresco extends General{
     //toString
     @Override
     public String toString(){
-        return "Fecha de envasado: " + fechaEnvasado
-                + "Pais de origen: " + paisOrigen;
+        return super.toString()
+                + "\n\tFecha de envasado: " + fechaEnvasado
+                + "\n\tPais de origen: " + paisOrigen;
     }
     
     
