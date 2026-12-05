@@ -15,7 +15,7 @@ public class Ordenador {
     private int almacenamiento;
     private String modeloProcesador;
     private String modeloGrafica;
-    private int precio;
+    private double precio;
     
     //Constructores
     public Ordenador(){
@@ -62,10 +62,10 @@ public class Ordenador {
         this.modeloGrafica = modeloGrafica;
     }
     
-    public int getPrecio(){
+    public double getPrecio(){
         return precio;
     }
-    public void setPrecio(int precio){
+    public void setPrecio(double precio){
         this.precio = precio;
     }
     

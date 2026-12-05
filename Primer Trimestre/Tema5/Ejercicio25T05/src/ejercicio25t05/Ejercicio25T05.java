@@ -27,7 +27,7 @@ public class Ejercicio25T05 {
 
     */
     
-    public static int pedirNum (){
+    public static int pedirInt (){
         Scanner entrada = new Scanner(System.in);
         int valor = 0;
         boolean valido;
@@ -41,34 +41,145 @@ public class Ejercicio25T05 {
                 entrada.nextLine();
                 valido = false;
             }
-        }while (valido == false);
+        }while (!valido);
         
         return valor;
     }
-    public static void verificarAlmacenamiento(int valor){
+    
+    public static double pedirDouble (){
+        Scanner entrada = new Scanner(System.in);
+        double valor = 0;
+        boolean valido;
         
+        do {
+            try{
+                valor = entrada.nextDouble();
+                valido = true;
+            } catch (InputMismatchException e){
+                System.out.println("El tipo de dato introducido no es numerico, vuelva a introducirlo");
+                entrada.nextLine();
+                valido = false;
+            }
+        }while (!valido);
+        
+        return valor;
     }
+    
+    public static int solicitarAlmacenamiento(){
+        System.out.println("Introduzca el almacenamiento (tiene que ser multiplo de 5)");
+        Scanner entrada = new Scanner(System.in);
+        int valor = entrada.nextInt();
+        do{
+            if (valor % 5 != 0){
+                System.out.println("El valor introducido no es multiplo de 5, vuela a itentarlo: ");
+                valor = entrada.nextInt();
+            } else if (valor % 5 == 0){
+                System.out.println("El dato introducido es valido" + valor);
+            }
+        } while (valor % 5 != 0);
+        
+        
+        return valor;
+    }
+    
+    public static double controlMinimo(){
+        System.out.println("introduzca el precio (tiene que ser mayor que 0): ");
+        double precio = 0;
+        do {
+            precio = pedirDouble();
+            if (precio <= 0){
+                System.out.println("El precio no puede ser menor (o igual) que 0, vuelva a intentarlo");
+            }
+        }while (precio <= 0);
+        return precio;
+    }
+    
+    public static String seleccionarProcesador(){
+        String seleccion = null;
+        System.out.println("Seleccione uno de los siguientes procesadores: ");
+        System.out.println("1- Intel core i3 18gen");
+        System.out.println("2- AMD Ryzen 5 9600X");
+        System.out.println("3- Intel Core Ultra 5 250K Plus");
+        do {
+            int opcion = pedirInt();
+
+            switch (opcion) {
+                case 1:
+                    System.out.println("Ha seleccionado: Intel core i3 18gen");
+                    seleccion = "Intel core i3 18gen";
+                    break;
+                case 2:
+                    System.out.println("Ha seleccionado: AMD Ryzen 5 9600X");
+                    seleccion = "AMD Ryzen 5 9600X";
+                    break;
+                case 3:
+                    System.out.println("Ha seleccionado: Intel Core Ultra 5 250K Plus");
+                    seleccion = "Intel Core Ultra 5 250K Plus";
+                    break;
+                default:
+                    System.out.println("La opcion seleccionada no es posible");
+            }
+        } while (seleccion == null);
+        return seleccion;
+    }
+    
+    public static double pedirMonitor(){
+        double monitor;
+        System.out.println("Introduzca el tamaño del monitor (no puede ser menor de 14pulgadas: ");
+        do {
+            monitor = pedirDouble();
+            if (monitor <14){
+                System.out.println("El tamaño introducido es menor de 14 pulgadas, vuelva a introducirlo");
+            }
+            
+        }while (monitor < 14);
+        
+        return monitor;
+    }
+    
+    public static String pedirTexto(){
+        Scanner entrada = new Scanner(System.in);
+        String text;
+        System.out.println("Introduzca el texto: ");
+        text = entrada.nextLine();
+        return text;
+    }
+    
     public static void main(String[] args) {
-        int hola = pedirNum();
-        System.out.println("su numero es: " + hola);
+        //server creado por parametros1
+        Servidor s1 = new Servidor(15, "Logitech Signature M650", 8, 500, "AMD Ryzen 5 9600X", "AMD Ryzen 5 9600X", 500);
+        
+        //Servidor por parametros 2
+        Servidor s2 = new Servidor(20, "", 16, 260, "Intel Core i3 18gen", "NVIDIA 4060", 360);
+        
+        //servidor por defecto 
+        Servidor s3 = new Servidor();
+        System.out.println("Introduce la Ram: ");
+        s3.setRam(pedirInt());
+        s3.setAlmacenamiento(solicitarAlmacenamiento());
+        System.out.println("Modelo de la grafica: ");
+        s3.setModeloGrafica(pedirTexto());
+        s3.setModeloProcesador(seleccionarProcesador());
+        System.out.println("Introduce el modelo del raton: ");
+        s3.setModeloRaton(pedirTexto());
+        s3.setPrecio(controlMinimo());
+        s3.setTamanioMonitor(pedirMonitor());
+        
+        //portatil parametrizado1
+        Portatil p1 = new Portatil("Lenovo", 18, 3.4, 16, 300, "Intel Core Ultra 5 250k Plus", "Graficos integrados", 800);
+        
+        //Portatil parametrizado2
+        Portatil p2 = new Portatil("Asus", 7, 4.8, 8, 800, "Intel core i3 18gen", "modelo grafica", 500);
+        
+        System.out.println("Servidor 1. " + s1);
+        System.out.println("Servidor 2. " + s2);
+        System.out.println("Servidor 3. " + s3);
         
         
         
         
         
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+    
     }
     
 }
