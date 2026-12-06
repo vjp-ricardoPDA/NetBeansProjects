@@ -25,7 +25,7 @@ public class Ordenador {
         modeloGrafica = "";
         precio = 0;
     }
-    public Ordenador(int ram, int almacenamiento, String modeloProcesador, String modeloGrafica, int precio){
+    public Ordenador(int ram, int almacenamiento, String modeloProcesador, String modeloGrafica, double precio){
         this.ram = ram;
         this.almacenamiento = almacenamiento;
         this.modeloProcesador = modeloProcesador;

@@ -17,12 +17,7 @@ public class Servidor extends Ordenador {
     
     //Contructores
 
-    public Servidor(double tamanioMonitor, String modeloRaton) {
-        this.tamanioMonitor = tamanioMonitor;
-        this.modeloRaton = modeloRaton;
-    }
-
-    public Servidor(double tamanioMonitor, String modeloRaton, int ram, int almacenamiento, String modeloProcesador, String modeloGrafica, int precio) {
+    public Servidor(double tamanioMonitor, String modeloRaton, int ram, int almacenamiento, String modeloProcesador, String modeloGrafica, double precio) {
         super(ram, almacenamiento, modeloProcesador, modeloGrafica, precio);
         this.tamanioMonitor = tamanioMonitor;
         this.modeloRaton = modeloRaton;

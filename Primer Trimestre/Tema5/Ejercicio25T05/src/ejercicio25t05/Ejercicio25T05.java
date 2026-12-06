@@ -68,7 +68,7 @@ public class Ejercicio25T05 {
     public static int solicitarAlmacenamiento(){
         System.out.println("Introduzca el almacenamiento (tiene que ser multiplo de 5)");
         Scanner entrada = new Scanner(System.in);
-        int valor = entrada.nextInt();
+        int valor = pedirInt();
         do{
             if (valor % 5 != 0){
                 System.out.println("El valor introducido no es multiplo de 5, vuela a itentarlo: ");
@@ -145,25 +145,89 @@ public class Ejercicio25T05 {
         return text;
     }
     
+    public static void crearObjetos(char tipo, char forma){
+        //Variables para los parametros 
+        // ordenador 
+        int ram;
+        int almacenamiento;
+        String modeloProcesador;
+        String modeloGrafica;
+        double precio;
+        
+        
+        System.out.println("Introduce la memoria ram: ");
+        ram = pedirInt();
+        almacenamiento = solicitarAlmacenamiento();
+        modeloProcesador = seleccionarProcesador();
+        System.out.println("Introduzca el modelo de la Grafica: ");
+        modeloGrafica = pedirTexto();
+        precio = controlMinimo();
+        
+        
+        
+        
+        
+        if (tipo == 'S'){ //Si lo que vamos a crear es un servidor
+            
+            double tamanioMonitor;
+            String modeloRaton;
+            
+            if (forma == 'P'){ //Servidor Parametrizado
+                
+                tamanioMonitor = pedirMonitor();
+                System.out.println("Introduzca el modelo de su raton: ");
+                modeloRaton = pedirTexto();
+                Servidor s = new Servidor(tamanioMonitor, modeloRaton, ram, almacenamiento, modeloProcesador, modeloGrafica, precio);
+            }
+            
+            else if (forma == 'D'){//Con el Constructor por defecto
+                Servidor s = new Servidor();
+                
+                System.out.println("Introduce la Ram: ");
+                s.setRam(ram);
+                s.setAlmacenamiento(almacenamiento);
+                s.setModeloGrafica(modeloGrafica);
+                s.setModeloProcesador(modeloProcesador);
+                s.setPrecio(controlMinimo());
+                System.out.println("Introduzca el modelo del raton: ");
+                s.setModeloRaton(pedirTexto());
+                s.setTamanioMonitor(pedirMonitor());
+            }
+        } 
+        
+        else if (tipo == 'P'){ //Del tipo Portatil
+            //portatil
+            String marca;
+            double tamanioPantalla;
+            double peso;
+            
+            
+            if (forma == 'P'){ //Servidor Parametrizado
+                
+            }
+            
+            else if (forma == 'D'){ //Con el Constructor por defecto
+                Portatil p = new Portatil();
+            }
+        } 
+        
+        
+        else{ //Algo esta mal 
+            System.out.println("Ha ocurrido un problema");
+        }
+        
+    }
+    
+    
     public static void main(String[] args) {
         //server creado por parametros1
-        Servidor s1 = new Servidor(15, "Logitech Signature M650", 8, 500, "AMD Ryzen 5 9600X", "AMD Ryzen 5 9600X", 500);
+        crearObjetos('S', 'P');
+        Servidor s1 = s;
         
         //Servidor por parametros 2
-        Servidor s2 = new Servidor(20, "", 16, 260, "Intel Core i3 18gen", "NVIDIA 4060", 360);
+        crearObjetos('S', 'D');
+        Servidor s2 = s;
         
-        //servidor por defecto 
-        Servidor s3 = new Servidor();
-        System.out.println("Introduce la Ram: ");
-        s3.setRam(pedirInt());
-        s3.setAlmacenamiento(solicitarAlmacenamiento());
-        System.out.println("Modelo de la grafica: ");
-        s3.setModeloGrafica(pedirTexto());
-        s3.setModeloProcesador(seleccionarProcesador());
-        System.out.println("Introduce el modelo del raton: ");
-        s3.setModeloRaton(pedirTexto());
-        s3.setPrecio(controlMinimo());
-        s3.setTamanioMonitor(pedirMonitor());
         
         //portatil parametrizado1
         Portatil p1 = new Portatil("Lenovo", 18, 3.4, 16, 300, "Intel Core Ultra 5 250k Plus", "Graficos integrados", 800);
@@ -175,6 +239,17 @@ public class Ejercicio25T05 {
         System.out.println("Servidor 2. " + s2);
         System.out.println("Servidor 3. " + s3);
         
+        Servidor s3 = new Servidor();
+        System.out.println("Introduce la Ram: ");
+        s3.setRam(pedirInt());
+        s3.setAlmacenamiento(solicitarAlmacenamiento());
+        System.out.println("Modelo de la grafica: ");
+        s3.setModeloGrafica(pedirTexto());
+        s3.setModeloProcesador(seleccionarProcesador());
+        System.out.println("Introduce el modelo del raton: ");
+        s3.setModeloRaton(pedirTexto());
+        s3.setPrecio(controlMinimo());
+        s3.setTamanioMonitor(pedirMonitor());
         
         
         
