@@ -27,74 +27,71 @@ public class Ejercicio25T05 {
 
     */
     
-    public static int pedirInt (){
+    public static int pedirInt() {
         Scanner entrada = new Scanner(System.in);
         int valor = 0;
         boolean valido;
         
         do {
-            try{
+            try {
                 valor = entrada.nextInt();
                 valido = true;
-            } catch (InputMismatchException e){
+            } catch (InputMismatchException e) {
                 System.out.println("El tipo de dato introducido no es numerico, vuelva a introducirlo");
                 entrada.nextLine();
                 valido = false;
             }
-        }while (!valido);
-        
+        } while (!valido);
         return valor;
     }
-    
-    public static double pedirDouble (){
+
+    public static double pedirDouble() {
         Scanner entrada = new Scanner(System.in);
         double valor = 0;
         boolean valido;
         
         do {
-            try{
+            try {
                 valor = entrada.nextDouble();
                 valido = true;
-            } catch (InputMismatchException e){
+            } catch (InputMismatchException e) {
                 System.out.println("El tipo de dato introducido no es numerico, vuelva a introducirlo");
                 entrada.nextLine();
                 valido = false;
             }
-        }while (!valido);
-        
+        } while (!valido);
         return valor;
     }
-    
-    public static int solicitarAlmacenamiento(){
+
+    public static int solicitarAlmacenamiento() {
         System.out.println("Introduzca el almacenamiento (tiene que ser multiplo de 5)");
-        Scanner entrada = new Scanner(System.in);
         int valor = pedirInt();
-        do{
-            if (valor % 5 != 0){
+        do {
+            if (valor % 5 != 0) {
                 System.out.println("El valor introducido no es multiplo de 5, vuela a itentarlo: ");
-                valor = entrada.nextInt();
-            } else if (valor % 5 == 0){
-                System.out.println("El dato introducido es valido" + valor);
+                valor = pedirInt();
+            } else if (valor % 5 == 0) {
+                System.out.println("El dato introducido es valido " + valor);
             }
         } while (valor % 5 != 0);
         
         
         return valor;
     }
-    
-    public static double controlMinimo(){
+
+    public static double controlMinimo() {
         System.out.println("introduzca el precio (tiene que ser mayor que 0): ");
         double precio = 0;
         do {
             precio = pedirDouble();
-            if (precio <= 0){
+            if (precio <= 0) {
                 System.out.println("El precio no puede ser menor (o igual) que 0, vuelva a intentarlo");
             }
-        }while (precio <= 0);
+        } while (precio <= 0);
         return precio;
     }
-    
-    public static String seleccionarProcesador(){
+
+    public static String seleccionarProcesador() {
         String seleccion = null;
         System.out.println("Seleccione uno de los siguientes procesadores: ");
         System.out.println("1- Intel core i3 18gen");
@@ -122,39 +119,35 @@ public class Ejercicio25T05 {
         } while (seleccion == null);
         return seleccion;
     }
-    
-    public static double pedirMonitor(){
+
+    public static double pedirMonitor() {
         double monitor;
         System.out.println("Introduzca el tamaño del monitor (no puede ser menor de 14pulgadas: ");
         do {
             monitor = pedirDouble();
-            if (monitor <14){
-                System.out.println("El tamaño introducido es menor de 14 pulgadas, vuelva a introducirlo");
+            if (monitor <= 14) {
+                System.out.println("El tamaño introducido es menor o igual a 14 pulgadas, vuelva a introducirlo");
             }
-            
-        }while (monitor < 14);
-        
+        } while (monitor <= 14);
         return monitor;
     }
-    
-    public static String pedirTexto(){
+
+    public static String pedirTexto() {
         Scanner entrada = new Scanner(System.in);
         String text;
         System.out.println("Introduzca el texto: ");
         text = entrada.nextLine();
         return text;
     }
-    
-    public static void crearObjetos(char tipo, char forma){
-        //Variables para los parametros 
-        // ordenador 
+
+     public static Servidor crearServidor(char forma) {
+        // Variables para los parametros de ordenador
         int ram;
         int almacenamiento;
         String modeloProcesador;
         String modeloGrafica;
         double precio;
-        
-        
+
         System.out.println("Introduce la memoria ram: ");
         ram = pedirInt();
         almacenamiento = solicitarAlmacenamiento();
@@ -162,99 +155,88 @@ public class Ejercicio25T05 {
         System.out.println("Introduzca el modelo de la Grafica: ");
         modeloGrafica = pedirTexto();
         precio = controlMinimo();
-        
-        
-        
-        
-        
-        if (tipo == 'S'){ //Si lo que vamos a crear es un servidor
-            
-            double tamanioMonitor;
-            String modeloRaton;
-            
-            if (forma == 'P'){ //Servidor Parametrizado
-                
-                tamanioMonitor = pedirMonitor();
-                System.out.println("Introduzca el modelo de su raton: ");
-                modeloRaton = pedirTexto();
-                Servidor s = new Servidor(tamanioMonitor, modeloRaton, ram, almacenamiento, modeloProcesador, modeloGrafica, precio);
-            }
-            
-            else if (forma == 'D'){//Con el Constructor por defecto
-                Servidor s = new Servidor();
-                
-                System.out.println("Introduce la Ram: ");
-                s.setRam(ram);
-                s.setAlmacenamiento(almacenamiento);
-                s.setModeloGrafica(modeloGrafica);
-                s.setModeloProcesador(modeloProcesador);
-                s.setPrecio(controlMinimo());
-                System.out.println("Introduzca el modelo del raton: ");
-                s.setModeloRaton(pedirTexto());
-                s.setTamanioMonitor(pedirMonitor());
-            }
-        } 
-        
-        else if (tipo == 'P'){ //Del tipo Portatil
-            //portatil
-            String marca;
-            double tamanioPantalla;
-            double peso;
-            
-            
-            if (forma == 'P'){ //Servidor Parametrizado
-                
-            }
-            
-            else if (forma == 'D'){ //Con el Constructor por defecto
-                Portatil p = new Portatil();
-            }
-        } 
-        
-        
-        else{ //Algo esta mal 
-            System.out.println("Ha ocurrido un problema");
+
+        double tamanioMonitor = pedirMonitor();
+        System.out.println("Introduzca el modelo de su raton: ");
+        String modeloRaton = pedirTexto();
+
+        if (forma == 'P') { // Servidor Parametrizado
+            Servidor s = new Servidor(tamanioMonitor, modeloRaton, ram, almacenamiento, modeloProcesador, modeloGrafica, precio);
+            return s;
+        } else { // Con el Constructor por defecto ('D')
+            Servidor s = new Servidor();
+            s.setRam(ram);
+            s.setAlmacenamiento(almacenamiento);
+            s.setModeloGrafica(modeloGrafica);
+            s.setModeloProcesador(modeloProcesador);
+            s.setPrecio(precio);
+            s.setModeloRaton(modeloRaton);
+            s.setTamanioMonitor(tamanioMonitor);
+            return s;
         }
-        
     }
-    
-    
+
+    public static Portatil crearPortatil(char forma) {
+        // Variables para los parametros de ordenador
+        int ram;
+        int almacenamiento;
+        String modeloProcesador;
+        String modeloGrafica;
+        double precio;
+
+        System.out.println("Introduce la memoria ram: ");
+        ram = pedirInt();
+        almacenamiento = solicitarAlmacenamiento();
+        modeloProcesador = seleccionarProcesador();
+        System.out.println("Introduzca el modelo de la Grafica: ");
+        modeloGrafica = pedirTexto();
+        precio = controlMinimo();
+
+        System.out.println("Introduzca la marca: ");
+        String marca = pedirTexto();
+        System.out.println("Introduzca el tamaño de pantalla: ");
+        double tamanioPantalla = pedirDouble();
+        System.out.println("Introduzca el peso: ");
+        double peso = pedirDouble();
+
+        if (forma == 'P') { // Portatil Parametrizado
+            Portatil p = new Portatil(marca, tamanioPantalla, peso, ram, almacenamiento, modeloProcesador, modeloGrafica, precio);
+            return p;
+        } else { // Con el Constructor por defecto ('D')
+            Portatil p = new Portatil();
+            p.setRam(ram);
+            p.setAlmacenamiento(almacenamiento);
+            p.setModeloProcesador(modeloProcesador);
+            p.setModeloGrafica(modeloGrafica);
+            p.setPrecio(precio);
+            p.setMarca(marca);
+            p.setTamanioPantalla(tamanioPantalla);
+            p.setPeso(peso);
+            return p;
+        }
+    }
+
     public static void main(String[] args) {
-        //server creado por parametros1
-        crearObjetos('S', 'P');
-        Servidor s1 = s;
-        
-        //Servidor por parametros 2
-        crearObjetos('S', 'D');
-        Servidor s2 = s;
-        
-        
-        //portatil parametrizado1
-        Portatil p1 = new Portatil("Lenovo", 18, 3.4, 16, 300, "Intel Core Ultra 5 250k Plus", "Graficos integrados", 800);
-        
-        //Portatil parametrizado2
-        Portatil p2 = new Portatil("Asus", 7, 4.8, 8, 800, "Intel core i3 18gen", "modelo grafica", 500);
-        
-        System.out.println("Servidor 1. " + s1);
-        System.out.println("Servidor 2. " + s2);
-        System.out.println("Servidor 3. " + s3);
-        
-        Servidor s3 = new Servidor();
-        System.out.println("Introduce la Ram: ");
-        s3.setRam(pedirInt());
-        s3.setAlmacenamiento(solicitarAlmacenamiento());
-        System.out.println("Modelo de la grafica: ");
-        s3.setModeloGrafica(pedirTexto());
-        s3.setModeloProcesador(seleccionarProcesador());
-        System.out.println("Introduce el modelo del raton: ");
-        s3.setModeloRaton(pedirTexto());
-        s3.setPrecio(controlMinimo());
-        s3.setTamanioMonitor(pedirMonitor());
-        
-        
-        
-        
-    
+        // 2 Servidores con constructor parametrizado
+        Servidor s1 = crearServidor('P');
+        Servidor s2 = crearServidor('P');
+
+        // 2 Portatiles con constructor parametrizado
+        Portatil p1 = crearPortatil('P');
+        Portatil p2 = crearPortatil('P');
+
+        // 1 Servidor con constructor por defecto
+        Servidor s3 = crearServidor('D');
+
+        // 1 Portatil con constructor por defecto
+        Portatil p3 = crearPortatil('D');
+
+        // Mostrar los 6 objetos
+        System.out.println("Servidor 1: " + s1);
+        System.out.println("Servidor 2: " + s2);
+        System.out.println("Servidor 3: " + s3);
+        System.out.println("Portatil 1: " + p1);
+        System.out.println("Portatil 2: " + p2);
+        System.out.println("Portatil 3: " + p3);
     }
-    
 }

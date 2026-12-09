@@ -12,7 +12,7 @@ public class Portatil extends Ordenador{
     private double peso;
 
     //Constructores
-    public Portatil(String marca, double tamanioPantalla, double peso, int ram, int almacenamiento, String modeloProcesador, String modeloGrafica, int precio) {
+    public Portatil(String marca, double tamanioPantalla, double peso, int ram, int almacenamiento, String modeloProcesador, String modeloGrafica, double precio) {
         super(ram, almacenamiento, modeloProcesador, modeloGrafica, precio);
         this.marca = marca;
         this.tamanioPantalla = tamanioPantalla;
@@ -32,7 +32,7 @@ public class Portatil extends Ordenador{
         return marca;
     }
 
-    public double getTamañoPantalla() {
+    public double getTamanioPantalla() {
         return tamanioPantalla;
     }
 
@@ -44,7 +44,7 @@ public class Portatil extends Ordenador{
         this.marca = marca;
     }
 
-    public void setTamañoPantalla(double tamanioPantalla) {
+    public void setTamanioPantalla(double tamanioPantalla) {
         this.tamanioPantalla = tamanioPantalla;
     }
 
@@ -59,7 +59,7 @@ public class Portatil extends Ordenador{
     public String toString (){
         return super.toString()
                 + "\n\tMarca: " + marca 
-                + "\n\tTamaño de la pantalla: " + tamanioPantalla;
+                + "\n\tTamanio de la pantalla: " + tamanioPantalla;
     }
     
     
