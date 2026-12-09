@@ -28,6 +28,7 @@ public class Ejercicio25T05 {
     */
     
     public static int pedirInt() {
+        //Metodo para la solicitud de un numero entero implementado en otros metodos
         Scanner entrada = new Scanner(System.in);
         int valor = 0;
         boolean valido;
@@ -46,6 +47,7 @@ public class Ejercicio25T05 {
     }
 
     public static double pedirDouble() {
+        //la solicitud de un tipo de dato double que se utilizara mas adelante en otros metodos concretados
         Scanner entrada = new Scanner(System.in);
         double valor = 0;
         boolean valido;
@@ -64,6 +66,7 @@ public class Ejercicio25T05 {
     }
 
     public static int solicitarAlmacenamiento() {
+        //Solicitud concreta del almacenamiento por la condicion de ser multiplo de 5
         System.out.println("Introduzca el almacenamiento (tiene que ser multiplo de 5)");
         int valor = pedirInt();
         do {
@@ -80,6 +83,7 @@ public class Ejercicio25T05 {
     }
 
     public static double controlMinimo() {
+        //Metodo para el control del precio por condicion del minimo
         System.out.println("introduzca el precio (tiene que ser mayor que 0): ");
         double precio = 0;
         do {
@@ -92,6 +96,7 @@ public class Ejercicio25T05 {
     }
 
     public static String seleccionarProcesador() {
+        //metood para la seccion del procesador de una lista por defecto
         String seleccion = null;
         System.out.println("Seleccione uno de los siguientes procesadores: ");
         System.out.println("1- Intel core i3 18gen");
@@ -121,6 +126,7 @@ public class Ejercicio25T05 {
     }
 
     public static double pedirMonitor() {
+        //Metodo concreto para la solicitud del monitos por condicion de pulgadas
         double monitor;
         System.out.println("Introduzca el tamaño del monitor (no puede ser menor de 14pulgadas: ");
         do {
@@ -133,6 +139,7 @@ public class Ejercicio25T05 {
     }
 
     public static String pedirTexto() {
+        //Peticion de texto para los campos como modelo grafica o modelo raton que tiene que meter el usuario
         Scanner entrada = new Scanner(System.in);
         String text;
         System.out.println("Introduzca el texto: ");
@@ -218,17 +225,23 @@ public class Ejercicio25T05 {
 
     public static void main(String[] args) {
         // 2 Servidores con constructor parametrizado
+        System.out.println("Servidor1: ");
         Servidor s1 = crearServidor('P');
+        System.out.println("\n\nServidor2: ");
         Servidor s2 = crearServidor('P');
 
         // 2 Portatiles con constructor parametrizado
+        System.out.println("\n\nPortatil1: ");
         Portatil p1 = crearPortatil('P');
+        System.out.println("\n\nPortatil2: ");
         Portatil p2 = crearPortatil('P');
 
         // 1 Servidor con constructor por defecto
+        System.out.println("\n\nServidor3: ");
         Servidor s3 = crearServidor('D');
 
         // 1 Portatil con constructor por defecto
+        System.out.println("\n\nPortatil3: ");
         Portatil p3 = crearPortatil('D');
 
         // Mostrar los 6 objetos
