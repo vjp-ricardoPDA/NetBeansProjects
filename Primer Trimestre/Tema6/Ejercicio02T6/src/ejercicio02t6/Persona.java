@@ -35,10 +35,6 @@ public abstract class Persona {
     @Override
     public String toString(){
         return "El nombre es: " + nombre;
-    }
-    
-    
-    
-    
+    }    
     
 }

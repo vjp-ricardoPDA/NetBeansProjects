@@ -10,7 +10,6 @@ public class Alumno extends Persona{
     private String grupo;
     
     //Constructores
-
     public Alumno() {
         super();
         grupo = "";
@@ -22,7 +21,6 @@ public class Alumno extends Persona{
     }
     
     //Getter Setter
-
     public String getGrupo() {
         return grupo;
     }
@@ -32,7 +30,6 @@ public class Alumno extends Persona{
     }
     
     //Metodos
-    
     @Override
     public String saludar(){
         return "Hola, soy el alumno " + getNombre() + " y estoy en el grupo de " + grupo;

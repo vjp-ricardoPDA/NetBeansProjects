@@ -17,16 +17,16 @@ public class Ejercicio02T6 {
     public static void main(String[] args) {
         //Objetos como su tipo de dato propio
         System.out.println("Objetos con el tipo de datos propio");
-        Profesor p1 = new Profesor("Programacion", "Daniel");
-        Alumno a1 = new Alumno("1- Dam", "Ricardo");
+        Profesor p1 = new Profesor("Lengua", "Maria");
+        Alumno a1 = new Alumno("1- Bachillerato", "Raul");
         
         System.out.println(p1.saludar());
         System.out.println(a1.saludar());
         
         //Tipos de datos distitnos a la instanciacion
         System.out.println("\n\nObjetos de la super clase con tipo de dato de la hija");
-        Persona per1 = new Profesor("Programacion", "Anabel");
-        Persona per2 = new Alumno("1- Dam", "Jose Andres");
+        Persona per1 = new Profesor("Dibujo Tecnico", "Alberto");
+        Persona per2 = new Alumno("2- Bachillerato", "Juan");
         
         System.out.println(per1.saludar());
         System.out.println(per2.saludar());

@@ -10,7 +10,6 @@ public class Profesor extends Persona{
     private String especialidad;
     
     //Constructores
-
     public Profesor() {
         super();
         especialidad = "";
@@ -22,11 +21,9 @@ public class Profesor extends Persona{
     }
     
     //Getter Setter
-
     public String getEspecialidad() {
         return especialidad;
     }
-
     public void setEspecialidad(String especialidad) {
         this.especialidad = especialidad;
     }
