@@ -17,8 +17,8 @@ public class Ejercicio03T6 {
         • El triángulo, su base y altura en centímetros.
 
     • Además, para el triángulo rectángulo se requiere:
-    • Un método que calcule y devuelva la hipotenusa del triángulo.
-    • Un método para determinar qué tipo de triángulo es: Equilátero, Isósceles o Escaleno.
+        • Un método que calcule y devuelva la hipotenusa del triángulo.
+        • Un método para determinar qué tipo de triángulo es: Equilátero, Isósceles o Escaleno.
     • Desarrolla una clase de prueba con un método main para crear
     las cuatro figuras y probar sus respectivos métodos.
     • Posteriormente, utiliza el polimorfismo para crear cada uno de
