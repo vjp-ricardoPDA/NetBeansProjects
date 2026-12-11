@@ -37,6 +37,7 @@ public class Suma extends Calculadora{
     @Override
     public int realizarOperacion() {
         return sumando + super.getNumero();
+        //return sumando + getNumero();
     }
     
     //toString

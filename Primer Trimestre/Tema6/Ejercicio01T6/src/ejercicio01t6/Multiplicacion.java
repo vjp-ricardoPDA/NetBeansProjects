@@ -15,7 +15,7 @@ public class Multiplicacion extends Calculadora{
     
     //Contructores
 
-    public Multiplicacion(int multiplicador, int numero) {
+    public Multiplicacion( int numero, int multiplicador) {
         super(numero);
         this.multiplicador = multiplicador;
     }

@@ -22,7 +22,41 @@ public class Ejercicio01T6 {
 
     */
     public static void main(String[] args) {
-        // TODO code application logic here
+        //Variables para modificaciones mas rapidas
+        int vCalculadora = 5;
+        int vObjetos = 6;
+        
+        //Objetos como ellos mismos
+        System.out.println("Declaracion de los objetos como son (Suma Multiplicacion y potencia)");
+        Suma s1 = new Suma(vCalculadora,vObjetos);
+        Multiplicacion m1 = new Multiplicacion(vCalculadora, vObjetos);
+        Potencia p1 = new Potencia(vCalculadora,vObjetos);
+        
+        System.out.println("\tLasuma de " + vCalculadora + " y " + vObjetos + " es: " + s1.realizarOperacion());
+        System.out.println("\tLamultilplicacion de " + vCalculadora + " y " + vObjetos + " es: " + m1.realizarOperacion());
+        System.out.println("\tLapotencia de " + vCalculadora + " y " + vObjetos + " es: " + p1.realizarOperacion());
+        
+        
+        //Polimorfismo
+        System.out.println("\n\nDeclaracion de los objetos como Calculadoras no como Suma Multiplicacion o Potencia ");
+        Calculadora c1 = new Suma(vCalculadora, vObjetos);
+        Calculadora c2 = new Multiplicacion(vCalculadora, vObjetos);
+        Calculadora c3 = new Potencia(vCalculadora, vObjetos);
+        
+        System.out.println("\tLasuma de " + vCalculadora + " y " + vObjetos + " es: " + c1.realizarOperacion());
+        System.out.println("\tLamultilplicacion de " + vCalculadora + " y " + vObjetos + " es: " + c2.realizarOperacion());
+        System.out.println("\tLapotencia de " + vCalculadora + " y " + vObjetos + " es: " + c3.realizarOperacion());
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
     }
     
 }
