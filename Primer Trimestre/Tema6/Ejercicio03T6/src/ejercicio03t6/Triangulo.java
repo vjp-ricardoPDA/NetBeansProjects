@@ -4,10 +4,10 @@ package ejercicio03t6;
  *
  * @author alumno
  */
-public abstract class Triangulo extends FiguraGeometrica{
+public class Triangulo extends FiguraGeometrica{
     //Atributos
-    private double base;
-    private double altura;
+    protected double base;
+    protected double altura;
     
     //Constructores
     public Triangulo(){
