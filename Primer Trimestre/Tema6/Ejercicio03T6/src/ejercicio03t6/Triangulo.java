@@ -4,7 +4,7 @@ package ejercicio03t6;
  *
  * @author alumno
  */
-public class Triangulo extends FiguraGeometrica{
+public abstract class Triangulo extends FiguraGeometrica{
     //Atributos
     protected double base;
     protected double altura;
@@ -42,6 +42,8 @@ public class Triangulo extends FiguraGeometrica{
     public double calcularArea(){
         return (base * altura) / 2;
     }
+    
+    public abstract double calcularHipotenusa();
     
     
     

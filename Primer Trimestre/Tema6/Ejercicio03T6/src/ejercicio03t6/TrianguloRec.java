@@ -35,6 +35,7 @@ public class TrianguloRec extends Triangulo{
         
     }
     
+    @Override
     public void calcularHipotenusa(){
         double resultado = 0;
         
