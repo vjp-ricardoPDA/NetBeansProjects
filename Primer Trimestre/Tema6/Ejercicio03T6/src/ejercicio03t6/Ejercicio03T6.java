@@ -19,14 +19,11 @@ public class Ejercicio03T6 {
     • Además, para el triángulo rectángulo se requiere:
         • Un método que calcule y devuelva la hipotenusa del triángulo.
         • Un método para determinar qué tipo de triángulo es: Equilátero, Isósceles o Escaleno.
-    • Desarrolla una clase de prueba con un método main para crear
-    las cuatro figuras y probar sus respectivos métodos.
-    • Posteriormente, utiliza el polimorfismo para crear cada uno de
-    los objetos a partir de la superclase FiguraGeometrica y prueba
-    los métodos implementados nuevamente.
+    • Desarrolla una clase de prueba con un método main para crear las cuatro figuras y probar sus respectivos métodos.
+    • Posteriormente, utiliza el polimorfismo para crear cada uno de los objetos a partir de la superclase FiguraGeometrica y prueba los métodos implementados nuevamente.
     */
     public static void main(String[] args) {
-        // TODO code application logic here
+               
     }
     
 }
