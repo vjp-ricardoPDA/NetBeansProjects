@@ -36,12 +36,13 @@ public class TrianguloRec extends Triangulo{
     }
     
     @Override
-    public void calcularHipotenusa(){
+    public double calcularHipotenusa(){
         double resultado = 0;
         
         hipotenusa = Math.sqrt(Math.pow(base, 2) + Math.pow(altura, 2));
         
         this.hipotenusa = resultado;
+        return resultado;
     }
     
     
